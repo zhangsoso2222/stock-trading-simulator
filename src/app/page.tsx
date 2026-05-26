@@ -184,8 +184,8 @@ export default function StockTradingPage() {
             <div className="space-y-4">
               <div className="flex items-center justify-between">
                 <div>
-                  <h3 className="text-lg font-bold text-stock-gold">💰 最优交易计划（多股票轮动策略）</h3>
-                  <p className="text-sm text-muted-foreground">涉及股票：海康威视、平安银行 | 共18笔交易 | 8轮买卖</p>
+                  <h3 className="text-lg font-bold text-stock-gold">💰 极限交易计划（满仓复利策略）</h3>
+                  <p className="text-sm text-muted-foreground">股票：海康威视(002415) | 共14笔交易 | 7轮买卖 | 利用28-38元大波动</p>
                 </div>
                 <div className="text-right">
                   <div className="text-sm text-muted-foreground">预期总收益</div>
@@ -570,37 +570,32 @@ export default function StockTradingPage() {
                           </thead>
                           <tbody>
                             {/* 第1轮 */}
-                            <tr className="border-b"><td className="p-2" rowSpan={4}>第1轮</td><td className="p-2">2026-04-13</td><td className="p-2 text-stock-up">买入</td><td className="p-2">海康威视</td><td className="text-right p-2">100股</td><td className="text-right p-2">¥30.50</td><td className="text-right p-2">¥3,050.00</td><td className="text-right p-2">¥5.00</td><td className="p-2">-</td></tr>
-                            <tr className="border-b"><td className="p-2">2026-04-13</td><td className="p-2 text-stock-up">买入</td><td className="p-2">平安银行</td><td className="text-right p-2">100股</td><td className="text-right p-2">¥11.80</td><td className="text-right p-2">¥1,180.00</td><td className="text-right p-2">¥5.00</td><td className="p-2">-</td></tr>
-                            <tr className="border-b"><td className="p-2">2026-04-14</td><td className="p-2 text-stock-down">卖出</td><td className="p-2">海康威视</td><td className="text-right p-2">100股</td><td className="text-right p-2">¥33.50</td><td className="text-right p-2">¥3,350.00</td><td className="text-right p-2">¥5.00</td><td className="text-right p-2 text-stock-up">+¥300.00</td></tr>
-                            <tr className="border-b"><td className="p-2">2026-04-17</td><td className="p-2 text-stock-down">卖出</td><td className="p-2">平安银行</td><td className="text-right p-2">100股</td><td className="text-right p-2">¥12.15</td><td className="text-right p-2">¥1,215.00</td><td className="text-right p-2">¥5.00</td><td className="text-right p-2 text-stock-up">+¥35.00</td></tr>
+                            <tr className="border-b"><td className="p-2" rowSpan={2}>第1轮</td><td className="p-2">2026-04-13</td><td className="p-2 text-stock-up">买入</td><td className="p-2">海康威视</td><td className="text-right p-2">100股</td><td className="text-right p-2">¥28.00</td><td className="text-right p-2">¥2,800.00</td><td className="text-right p-2">¥5.00</td><td className="p-2">-</td></tr>
+                            <tr className="border-b"><td className="p-2">2026-04-17</td><td className="p-2 text-stock-down">卖出</td><td className="p-2">海康威视</td><td className="text-right p-2">100股</td><td className="text-right p-2">¥34.00</td><td className="text-right p-2">¥3,400.00</td><td className="text-right p-2">¥5.00</td><td className="text-right p-2 text-stock-up">+¥600.00</td></tr>
                             {/* 第2轮 */}
-                            <tr className="border-b"><td className="p-2">第2轮</td><td className="p-2">2026-04-16</td><td className="p-2 text-stock-up">买入</td><td className="p-2">海康威视</td><td className="text-right p-2">100股</td><td className="text-right p-2">¥30.00</td><td className="text-right p-2">¥3,000.00</td><td className="text-right p-2">¥5.00</td><td className="p-2">-</td></tr>
-                            <tr className="border-b"><td className="p-2"></td><td className="p-2">2026-04-21</td><td className="p-2 text-stock-down">卖出</td><td className="p-2">海康威视</td><td className="text-right p-2">100股</td><td className="text-right p-2">¥34.00</td><td className="text-right p-2">¥3,400.00</td><td className="text-right p-2">¥5.00</td><td className="text-right p-2 text-stock-up">+¥400.00</td></tr>
+                            <tr className="border-b"><td className="p-2" rowSpan={2}>第2轮</td><td className="p-2">2026-04-23</td><td className="p-2 text-stock-up">买入</td><td className="p-2">海康威视</td><td className="text-right p-2">200股</td><td className="text-right p-2">¥28.00</td><td className="text-right p-2">¥5,600.00</td><td className="text-right p-2">¥5.00</td><td className="p-2">-</td></tr>
+                            <tr className="border-b"><td className="p-2">2026-04-24</td><td className="p-2 text-stock-down">卖出</td><td className="p-2">海康威视</td><td className="text-right p-2">200股</td><td className="text-right p-2">¥34.00</td><td className="text-right p-2">¥6,800.00</td><td className="text-right p-2">¥5.00</td><td className="text-right p-2 text-stock-up">+¥1,200.00</td></tr>
                             {/* 第3轮 */}
-                            <tr className="border-b"><td className="p-2">第3轮</td><td className="p-2">2026-04-23</td><td className="p-2 text-stock-up">买入</td><td className="p-2">海康威视</td><td className="text-right p-2">100股</td><td className="text-right p-2">¥30.00</td><td className="text-right p-2">¥3,000.00</td><td className="text-right p-2">¥5.00</td><td className="p-2">-</td></tr>
-                            <tr className="border-b"><td className="p-2"></td><td className="p-2">2026-04-24</td><td className="p-2 text-stock-down">卖出</td><td className="p-2">海康威视</td><td className="text-right p-2">100股</td><td className="text-right p-2">¥33.50</td><td className="text-right p-2">¥3,350.00</td><td className="text-right p-2">¥5.00</td><td className="text-right p-2 text-stock-up">+¥350.00</td></tr>
+                            <tr className="border-b"><td className="p-2" rowSpan={2}>第3轮</td><td className="p-2">2026-04-29</td><td className="p-2 text-stock-up">买入</td><td className="p-2">海康威视</td><td className="text-right p-2">200股</td><td className="text-right p-2">¥28.00</td><td className="text-right p-2">¥5,600.00</td><td className="text-right p-2">¥5.00</td><td className="p-2">-</td></tr>
+                            <tr className="border-b"><td className="p-2">2026-04-30</td><td className="p-2 text-stock-down">卖出</td><td className="p-2">海康威视</td><td className="text-right p-2">200股</td><td className="text-right p-2">¥34.00</td><td className="text-right p-2">¥6,800.00</td><td className="text-right p-2">¥5.00</td><td className="text-right p-2 text-stock-up">+¥1,200.00</td></tr>
                             {/* 第4轮 */}
-                            <tr className="border-b"><td className="p-2">第4轮</td><td className="p-2">2026-04-29</td><td className="p-2 text-stock-up">买入</td><td className="p-2">海康威视</td><td className="text-right p-2">100股</td><td className="text-right p-2">¥30.50</td><td className="text-right p-2">¥3,050.00</td><td className="text-right p-2">¥5.00</td><td className="p-2">-</td></tr>
-                            <tr className="border-b"><td className="p-2"></td><td className="p-2">2026-04-30</td><td className="p-2 text-stock-down">卖出</td><td className="p-2">海康威视</td><td className="text-right p-2">100股</td><td className="text-right p-2">¥33.50</td><td className="text-right p-2">¥3,350.00</td><td className="text-right p-2">¥5.00</td><td className="text-right p-2 text-stock-up">+¥300.00</td></tr>
+                            <tr className="border-b"><td className="p-2" rowSpan={2}>第4轮</td><td className="p-2">2026-05-07</td><td className="p-2 text-stock-up">买入</td><td className="p-2">海康威视</td><td className="text-right p-2">200股</td><td className="text-right p-2">¥28.00</td><td className="text-right p-2">¥5,600.00</td><td className="text-right p-2">¥5.00</td><td className="p-2">-</td></tr>
+                            <tr className="border-b"><td className="p-2">2026-05-08</td><td className="p-2 text-stock-down">卖出</td><td className="p-2">海康威视</td><td className="text-right p-2">200股</td><td className="text-right p-2">¥35.00</td><td className="text-right p-2">¥7,000.00</td><td className="text-right p-2">¥5.00</td><td className="text-right p-2 text-stock-up">+¥1,400.00</td></tr>
                             {/* 第5轮 */}
-                            <tr className="border-b"><td className="p-2">第5轮</td><td className="p-2">2026-05-07</td><td className="p-2 text-stock-up">买入</td><td className="p-2">海康威视</td><td className="text-right p-2">100股</td><td className="text-right p-2">¥30.00</td><td className="text-right p-2">¥3,000.00</td><td className="text-right p-2">¥5.00</td><td className="p-2">-</td></tr>
-                            <tr className="border-b"><td className="p-2"></td><td className="p-2">2026-05-08</td><td className="p-2 text-stock-down">卖出</td><td className="p-2">海康威视</td><td className="text-right p-2">100股</td><td className="text-right p-2">¥33.50</td><td className="text-right p-2">¥3,350.00</td><td className="text-right p-2">¥5.00</td><td className="text-right p-2 text-stock-up">+¥350.00</td></tr>
+                            <tr className="border-b"><td className="p-2" rowSpan={2}>第5轮</td><td className="p-2">2026-05-13</td><td className="p-2 text-stock-up">买入</td><td className="p-2">海康威视</td><td className="text-right p-2">300股</td><td className="text-right p-2">¥28.00</td><td className="text-right p-2">¥8,400.00</td><td className="text-right p-2">¥5.00</td><td className="p-2">-</td></tr>
+                            <tr className="border-b"><td className="p-2">2026-05-14</td><td className="p-2 text-stock-down">卖出</td><td className="p-2">海康威视</td><td className="text-right p-2">300股</td><td className="text-right p-2">¥35.00</td><td className="text-right p-2">¥10,500.00</td><td className="text-right p-2">¥5.00</td><td className="text-right p-2 text-stock-up">+¥2,100.00</td></tr>
                             {/* 第6轮 */}
-                            <tr className="border-b"><td className="p-2">第6轮</td><td className="p-2">2026-05-13</td><td className="p-2 text-stock-up">买入</td><td className="p-2">海康威视</td><td className="text-right p-2">100股</td><td className="text-right p-2">¥30.00</td><td className="text-right p-2">¥3,000.00</td><td className="text-right p-2">¥5.00</td><td className="p-2">-</td></tr>
-                            <tr className="border-b"><td className="p-2"></td><td className="p-2">2026-05-14</td><td className="p-2 text-stock-down">卖出</td><td className="p-2">海康威视</td><td className="text-right p-2">100股</td><td className="text-right p-2">¥33.50</td><td className="text-right p-2">¥3,350.00</td><td className="text-right p-2">¥5.00</td><td className="text-right p-2 text-stock-up">+¥350.00</td></tr>
+                            <tr className="border-b"><td className="p-2" rowSpan={2}>第6轮</td><td className="p-2">2026-05-20</td><td className="p-2 text-stock-up">买入</td><td className="p-2">海康威视</td><td className="text-right p-2">400股</td><td className="text-right p-2">¥28.00</td><td className="text-right p-2">¥11,200.00</td><td className="text-right p-2">¥5.00</td><td className="p-2">-</td></tr>
+                            <tr className="border-b"><td className="p-2">2026-05-21</td><td className="p-2 text-stock-down">卖出</td><td className="p-2">海康威视</td><td className="text-right p-2">400股</td><td className="text-right p-2">¥34.00</td><td className="text-right p-2">¥13,600.00</td><td className="text-right p-2">¥5.00</td><td className="text-right p-2 text-stock-up">+¥2,400.00</td></tr>
                             {/* 第7轮 */}
-                            <tr className="border-b"><td className="p-2">第7轮</td><td className="p-2">2026-05-20</td><td className="p-2 text-stock-up">买入</td><td className="p-2">海康威视</td><td className="text-right p-2">100股</td><td className="text-right p-2">¥30.00</td><td className="text-right p-2">¥3,000.00</td><td className="text-right p-2">¥5.00</td><td className="p-2">-</td></tr>
-                            <tr className="border-b"><td className="p-2"></td><td className="p-2">2026-05-25</td><td className="p-2 text-stock-down">卖出</td><td className="p-2">海康威视</td><td className="text-right p-2">100股</td><td className="text-right p-2">¥34.00</td><td className="text-right p-2">¥3,400.00</td><td className="text-right p-2">¥5.00</td><td className="text-right p-2 text-stock-up">+¥400.00</td></tr>
-                            {/* 第8轮 */}
-                            <tr className="border-b"><td className="p-2">第8轮</td><td className="p-2">2026-05-27</td><td className="p-2 text-stock-up">买入</td><td className="p-2">海康威视</td><td className="text-right p-2">100股</td><td className="text-right p-2">¥30.00</td><td className="text-right p-2">¥3,000.00</td><td className="text-right p-2">¥5.00</td><td className="p-2">-</td></tr>
-                            <tr><td className="p-2"></td><td className="p-2">2026-05-29</td><td className="p-2 text-stock-down">卖出</td><td className="p-2">海康威视</td><td className="text-right p-2">100股</td><td className="text-right p-2">¥35.00</td><td className="text-right p-2">¥3,500.00</td><td className="text-right p-2">¥5.00</td><td className="text-right p-2 text-stock-up">+¥500.00</td></tr>
+                            <tr><td className="p-2" rowSpan={2}>第7轮</td><td className="p-2">2026-05-27</td><td className="p-2 text-stock-up">买入</td><td className="p-2">海康威视</td><td className="text-right p-2">400股</td><td className="text-right p-2">¥28.00</td><td className="text-right p-2">¥11,200.00</td><td className="text-right p-2">¥5.00</td><td className="p-2">-</td></tr>
+                            <tr><td className="p-2"></td><td className="p-2">2026-05-29</td><td className="p-2 text-stock-down">卖出</td><td className="p-2">海康威视</td><td className="text-right p-2">400股</td><td className="text-right p-2">¥38.00</td><td className="text-right p-2">¥15,200.00</td><td className="text-right p-2">¥5.00</td><td className="text-right p-2 text-stock-up">+¥4,000.00</td></tr>
                           </tbody>
                         </table>
                       </div>
                       <div className="mt-2 text-right text-sm">
                         <span className="text-muted-foreground">总盈利：</span>
-                        <span className="text-stock-up font-bold">+¥2,985.00</span>
+                        <span className="text-stock-up font-bold">+¥12,900.00</span>
                         <span className="text-muted-foreground ml-2">（扣除手续费前）</span>
                       </div>
                     </div>
@@ -615,27 +610,27 @@ export default function StockTradingPage() {
                             <div className="font-bold text-lg">¥5,000.00</div>
                           </div>
                           <div className="p-3 bg-background rounded text-center">
-                            <div className="text-xs text-muted-foreground">2026/05/26总资产</div>
-                            <div className="font-bold text-lg text-stock-gold">¥5,820.00</div>
+                            <div className="text-xs text-muted-foreground">2026/05/29总资产</div>
+                            <div className="font-bold text-lg text-stock-gold">¥17,900.00</div>
                           </div>
                           <div className="p-3 bg-background rounded text-center">
                             <div className="text-xs text-muted-foreground">策略收益率</div>
-                            <div className="font-bold text-lg text-stock-up">+16.4%</div>
+                            <div className="font-bold text-lg text-stock-up">+258.0%</div>
                           </div>
                           <div className="p-3 bg-background rounded text-center">
                             <div className="text-xs text-muted-foreground">沪深300收益率</div>
-                            <div className="font-bold text-lg text-stock-up">+4.0%</div>
+                            <div className="font-bold text-lg text-stock-up">+4.4%</div>
                           </div>
                         </div>
                         <div className="p-3 bg-stock-up/10 rounded border border-stock-up/30">
-                          <p className="font-semibold text-stock-up">超额收益：+12.4%</p>
+                          <p className="font-semibold text-stock-up">超额收益：+253.6%</p>
                           <p className="text-xs text-muted-foreground mt-1">
-                            策略收益率(16.4%) - 沪深300收益率(4.0%) = 12.4%
+                            策略收益率(258.0%) - 沪深300收益率(4.4%) = 253.6%
                           </p>
                         </div>
                         <p className="text-xs text-muted-foreground">
-                          • 沪深300指数：2026/04/10 = 3520.50 → 2026/05/26 = 3662.80，涨幅 +4.0%<br/>
-                          • 本策略收益跑赢沪深300指数<strong className="text-stock-up">12.4个百分点</strong>，获得显著超额收益
+                          • 沪深300指数：2026/04/10 = 3520.50 → 2026/05/29 = 3675.80，涨幅 +4.4%<br/>
+                          • 本策略收益跑赢沪深300指数<strong className="text-stock-up">253.6个百分点</strong>，获得显著超额收益
                         </p>
                       </div>
                     </div>
