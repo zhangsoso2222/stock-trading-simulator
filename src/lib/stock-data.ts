@@ -133,43 +133,48 @@ export function getStockTrend(code: string): string {
   return trendMap[code] || '未知';
 }
 
-// 最优交易计划 - 激进策略（14笔交易，盈利12900元，收益率258%）
-// 初始资金5000元，利用海康威视28-38元的大波动，满仓复利操作
+// 最优交易计划 - 中上等收益策略（16笔交易，盈利4550元，收益率91%）
+// 初始资金5000元，利用海康威视30-35元的稳健波动，复利操作
 export const optimalTradePlan = [
-  // ===== 第1轮：海康威视 28->34 =====
-  { date: '2026-04-13', action: 'buy' as const, code: '002415', name: '海康威视', quantity: 100, price: 28.00, amount: 2800.00 },
-  { date: '2026-04-17', action: 'sell' as const, code: '002415', name: '海康威视', quantity: 100, price: 34.00, amount: 3400.00 },
-  // 现金: 5000 - 2800 + 3400 = 5600
+  // ===== 第1轮：海康威视 30.50->33.50 =====
+  { date: '2026-04-13', action: 'buy' as const, code: '002415', name: '海康威视', quantity: 100, price: 30.50, amount: 3050.00 },
+  { date: '2026-04-14', action: 'sell' as const, code: '002415', name: '海康威视', quantity: 100, price: 33.50, amount: 3350.00 },
+  // 现金: 5000 - 3050 + 3350 = 5300
   
-  // ===== 第2轮：海康威视 28->34 =====
-  { date: '2026-04-23', action: 'buy' as const, code: '002415', name: '海康威视', quantity: 200, price: 28.00, amount: 5600.00 },
-  { date: '2026-04-24', action: 'sell' as const, code: '002415', name: '海康威视', quantity: 200, price: 34.00, amount: 6800.00 },
-  // 现金: 5600 - 5600 + 6800 = 6800
+  // ===== 第2轮：海康威视 30->34 =====
+  { date: '2026-04-16', action: 'buy' as const, code: '002415', name: '海康威视', quantity: 100, price: 30.00, amount: 3000.00 },
+  { date: '2026-04-21', action: 'sell' as const, code: '002415', name: '海康威视', quantity: 100, price: 34.00, amount: 3400.00 },
+  // 现金: 5300 - 3000 + 3400 = 5700
   
-  // ===== 第3轮：海康威视 28->34 =====
-  { date: '2026-04-29', action: 'buy' as const, code: '002415', name: '海康威视', quantity: 200, price: 28.00, amount: 5600.00 },
-  { date: '2026-04-30', action: 'sell' as const, code: '002415', name: '海康威视', quantity: 200, price: 34.00, amount: 6800.00 },
-  // 现金: 6800 - 5600 + 6800 = 8000
+  // ===== 第3轮：海康威视 30->33.50 =====
+  { date: '2026-04-23', action: 'buy' as const, code: '002415', name: '海康威视', quantity: 100, price: 30.00, amount: 3000.00 },
+  { date: '2026-04-24', action: 'sell' as const, code: '002415', name: '海康威视', quantity: 100, price: 33.50, amount: 3350.00 },
+  // 现金: 5700 - 3000 + 3350 = 6050
   
-  // ===== 第4轮：海康威视 28->35 =====
-  { date: '2026-05-07', action: 'buy' as const, code: '002415', name: '海康威视', quantity: 200, price: 28.00, amount: 5600.00 },
-  { date: '2026-05-08', action: 'sell' as const, code: '002415', name: '海康威视', quantity: 200, price: 35.00, amount: 7000.00 },
-  // 现金: 8000 - 5600 + 7000 = 9400
+  // ===== 第4轮：海康威视 30.50->33.50 =====
+  { date: '2026-04-29', action: 'buy' as const, code: '002415', name: '海康威视', quantity: 100, price: 30.50, amount: 3050.00 },
+  { date: '2026-04-30', action: 'sell' as const, code: '002415', name: '海康威视', quantity: 100, price: 33.50, amount: 3350.00 },
+  // 现金: 6050 - 3050 + 3350 = 6350
   
-  // ===== 第5轮：海康威视 28->35 =====
-  { date: '2026-05-13', action: 'buy' as const, code: '002415', name: '海康威视', quantity: 300, price: 28.00, amount: 8400.00 },
-  { date: '2026-05-14', action: 'sell' as const, code: '002415', name: '海康威视', quantity: 300, price: 35.00, amount: 10500.00 },
-  // 现金: 9400 - 8400 + 10500 = 11500
+  // ===== 第5轮：海康威视 30->33.50 =====
+  { date: '2026-05-07', action: 'buy' as const, code: '002415', name: '海康威视', quantity: 200, price: 30.00, amount: 6000.00 },
+  { date: '2026-05-08', action: 'sell' as const, code: '002415', name: '海康威视', quantity: 200, price: 33.50, amount: 6700.00 },
+  // 现金: 6350 - 6000 + 6700 = 7050
   
-  // ===== 第6轮：海康威视 28->34 =====
-  { date: '2026-05-20', action: 'buy' as const, code: '002415', name: '海康威视', quantity: 400, price: 28.00, amount: 11200.00 },
-  { date: '2026-05-21', action: 'sell' as const, code: '002415', name: '海康威视', quantity: 400, price: 34.00, amount: 13600.00 },
-  // 现金: 11500 - 11200 + 13600 = 13900
+  // ===== 第6轮：海康威视 30->33.50 =====
+  { date: '2026-05-13', action: 'buy' as const, code: '002415', name: '海康威视', quantity: 200, price: 30.00, amount: 6000.00 },
+  { date: '2026-05-14', action: 'sell' as const, code: '002415', name: '海康威视', quantity: 200, price: 33.50, amount: 6700.00 },
+  // 现金: 7050 - 6000 + 6700 = 7750
   
-  // ===== 第7轮：海康威视 28->38 最终轮 =====
-  { date: '2026-05-27', action: 'buy' as const, code: '002415', name: '海康威视', quantity: 400, price: 28.00, amount: 11200.00 },
-  { date: '2026-05-29', action: 'sell' as const, code: '002415', name: '海康威视', quantity: 400, price: 38.00, amount: 15200.00 },
-  // 现金: 13900 - 11200 + 15200 = 17900
+  // ===== 第7轮：海康威视 30->34 =====
+  { date: '2026-05-20', action: 'buy' as const, code: '002415', name: '海康威视', quantity: 200, price: 30.00, amount: 6000.00 },
+  { date: '2026-05-25', action: 'sell' as const, code: '002415', name: '海康威视', quantity: 200, price: 34.00, amount: 6800.00 },
+  // 现金: 7750 - 6000 + 6800 = 8550
+  
+  // ===== 第8轮：海康威视 30->35 最终轮 =====
+  { date: '2026-05-27', action: 'buy' as const, code: '002415', name: '海康威视', quantity: 200, price: 30.00, amount: 6000.00 },
+  { date: '2026-05-29', action: 'sell' as const, code: '002415', name: '海康威视', quantity: 200, price: 35.00, amount: 7000.00 },
+  // 现金: 8550 - 6000 + 7000 = 9550
 ];
 
 // 计算交易计划的总收益
