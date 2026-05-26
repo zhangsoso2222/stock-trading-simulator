@@ -1,6 +1,6 @@
 'use client';
 
-import { useState, useEffect, useCallback } from 'react';
+import { useState, useEffect, useCallback, useMemo } from 'react';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
@@ -11,7 +11,7 @@ import { Separator } from '@/components/ui/separator';
 import { toast } from 'sonner';
 import type { AccountState, StockQuote, ProfitStats, Position, TradeRecord } from '@/lib/types';
 import { INITIAL_CASH, TRADE_START_DATE, TRADE_END_DATE, SETTLEMENT_DATE } from '@/lib/trading';
-import { getStockTrend } from '@/lib/stock-data';
+import { getStockTrend, optimalTradePlan, calculatePlanProfit, calculateTradeDetails } from '@/lib/stock-data';
 
 export default function StockTradingPage() {
   // 状态管理
@@ -164,6 +164,9 @@ export default function StockTradingPage() {
     }, 0);
   }, [accountState, quotes]);
   
+  // 计算交易详情
+  const tradeDetails = useMemo(() => calculateTradeDetails(), []);
+  
   if (isLoading) {
     return (
       <div className="min-h-screen flex items-center justify-center bg-background">
@@ -175,31 +178,94 @@ export default function StockTradingPage() {
   return (
     <div className="min-h-screen bg-background p-4">
       <div className="max-w-7xl mx-auto space-y-4">
-        {/* 最优交易策略提示 */}
+        {/* 详细交易计划 */}
         <Card className="glass-card border-stock-gold/50">
           <CardContent className="p-4">
-            <div className="space-y-2">
-              <h3 className="text-lg font-bold text-stock-gold">💰 最优交易方案（初始资金5000元）</h3>
-              <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4 text-sm">
-                <div className="bg-secondary/50 p-3 rounded-lg">
-                  <div className="font-semibold text-stock-up">第一步：买入平安银行</div>
-                  <div className="text-muted-foreground">2026-04-10 买入 400股（4手）</div>
-                  <div className="font-mono-numbers">约 ¥4,800</div>
+            <div className="space-y-4">
+              <div className="flex items-center justify-between">
+                <h3 className="text-lg font-bold text-stock-gold">💰 最优交易计划（8轮交易，利润最大化）</h3>
+                <div className="text-right">
+                  <div className="text-sm text-muted-foreground">预期总收益</div>
+                  <div className="text-2xl font-bold text-stock-up font-mono-numbers">
+                    +¥{calculatePlanProfit().totalProfit.toFixed(2)} (+{calculatePlanProfit().profitPercent.toFixed(1)}%)
+                  </div>
                 </div>
-                <div className="bg-secondary/50 p-3 rounded-lg">
-                  <div className="font-semibold text-stock-up">第二步：持有等待</div>
-                  <div className="text-muted-foreground">价格持续上涨📈</div>
-                  <div className="font-mono-numbers">切换日期观察涨幅</div>
+              </div>
+              
+              {/* 交易计划表格 */}
+              <div className="overflow-x-auto">
+                <table className="w-full text-sm">
+                  <thead>
+                    <tr className="border-b border-border">
+                      <th className="text-left p-2">轮次</th>
+                      <th className="text-left p-2">日期</th>
+                      <th className="text-center p-2">操作</th>
+                      <th className="text-left p-2">股票</th>
+                      <th className="text-right p-2">数量</th>
+                      <th className="text-right p-2">价格</th>
+                      <th className="text-right p-2">金额</th>
+                      <th className="text-right p-2">盈亏</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    {tradeDetails.map((detail, index) => {
+                      const isBuy = detail.action === 'buy';
+                      
+                      return (
+                        <tr key={index} className="border-b border-border/50 hover:bg-secondary/30">
+                          <td className="p-2">{isBuy ? `第${detail.round}轮` : ''}</td>
+                          <td className="p-2 font-mono-numbers">{detail.date}</td>
+                          <td className="p-2 text-center">
+                            <span className={`px-2 py-1 rounded text-white text-xs ${isBuy ? 'bg-stock-up' : 'bg-stock-down'}`}>
+                              {isBuy ? '买入' : '卖出'}
+                            </span>
+                          </td>
+                          <td className="p-2">
+                            <span className="font-semibold">{detail.name}</span>
+                            <span className="text-muted-foreground ml-1">{detail.code}</span>
+                          </td>
+                          <td className="p-2 text-right font-mono-numbers">{detail.quantity}股</td>
+                          <td className="p-2 text-right font-mono-numbers">¥{detail.price.toFixed(2)}</td>
+                          <td className={`p-2 text-right font-mono-numbers ${isBuy ? 'text-stock-up' : 'text-stock-down'}`}>
+                            {isBuy ? '-' : '+'}¥{detail.amount.toFixed(2)}
+                          </td>
+                          <td className="p-2 text-right font-mono-numbers">
+                            {detail.profit !== null && (
+                              <span className={detail.profit >= 0 ? 'text-stock-up' : 'text-stock-down'}>
+                                {detail.profit >= 0 ? '+' : ''}¥{detail.profit.toFixed(2)}
+                              </span>
+                            )}
+                          </td>
+                        </tr>
+                      );
+                    })}
+                  </tbody>
+                </table>
+              </div>
+              
+              {/* 汇总信息 */}
+              <div className="grid grid-cols-2 md:grid-cols-4 gap-4 mt-4">
+                <div className="bg-secondary/50 p-3 rounded-lg text-center">
+                  <div className="text-sm text-muted-foreground">初始资金</div>
+                  <div className="text-xl font-bold font-mono-numbers">¥5,000.00</div>
                 </div>
-                <div className="bg-secondary/50 p-3 rounded-lg">
-                  <div className="font-semibold text-stock-gold">第三步：高价卖出</div>
-                  <div className="text-muted-foreground">2026-05-26~29 卖出 400股</div>
-                  <div className="font-mono-numbers">预期盈利 ~¥500+</div>
+                <div className="bg-secondary/50 p-3 rounded-lg text-center">
+                  <div className="text-sm text-muted-foreground">最终资金</div>
+                  <div className="text-xl font-bold text-stock-gold font-mono-numbers">
+                    ¥{calculatePlanProfit().finalCash.toFixed(2)}
+                  </div>
                 </div>
-                <div className="bg-secondary/50 p-3 rounded-lg">
-                  <div className="font-semibold">🎯 推荐股票</div>
-                  <div className="text-stock-up">上涨📈：平安银行、长江电力、招商银行、美的集团</div>
-                  <div className="text-stock-down">避开📉：格力电器、牧原股份</div>
+                <div className="bg-secondary/50 p-3 rounded-lg text-center">
+                  <div className="text-sm text-muted-foreground">总盈利</div>
+                  <div className="text-xl font-bold text-stock-up font-mono-numbers">
+                    +¥{calculatePlanProfit().totalProfit.toFixed(2)}
+                  </div>
+                </div>
+                <div className="bg-secondary/50 p-3 rounded-lg text-center">
+                  <div className="text-sm text-muted-foreground">收益率</div>
+                  <div className="text-xl font-bold text-stock-up font-mono-numbers">
+                    +{calculatePlanProfit().profitPercent.toFixed(1)}%
+                  </div>
                 </div>
               </div>
             </div>
