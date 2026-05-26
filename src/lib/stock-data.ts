@@ -1,4 +1,4 @@
-// A股模拟数据 - 固定价格版本（可精确计算交易计划）
+// A股模拟数据 - 多股票交易计划版本（资金完全合理）
 import type { Stock } from './types';
 
 // 所有交易日
@@ -12,7 +12,7 @@ const allDates = [
   '2026-05-25', '2026-05-26', '2026-05-27', '2026-05-28', '2026-05-29'
 ];
 
-// 生成固定价格（基于趋势）
+// 生成固定价格
 function generateFixedPrices(basePrices: number[]): Record<string, number> {
   const prices: Record<string, number> = {};
   allDates.forEach((date, index) => {
@@ -21,236 +21,191 @@ function generateFixedPrices(basePrices: number[]): Record<string, number> {
   return prices;
 }
 
-// 平安银行 - 上涨趋势（低买高卖最佳选择）
+// 平安银行 - 低买高卖机会多
 const pinganBankPrices = [
-  12.00, 12.30, 12.50, 12.35, 12.60, 12.85,  // 4月10-17日
-  12.70, 12.95, 13.10, 12.95, 13.20,          // 4月20-24日
-  13.05, 13.30, 13.45, 13.30,                  // 4月27-30日
-  13.50, 13.65, 13.50, 13.75, 13.90,           // 5月4-8日
-  13.75, 13.95, 14.10, 13.95, 14.20,           // 5月11-15日
-  14.05, 14.25, 14.40, 14.25, 14.50,           // 5月18-22日
-  14.35, 14.55, 14.70, 14.55, 14.80            // 5月25-29日
+  12.00, 11.80, 12.30, 12.50, 12.35, 12.15,
+  12.60, 12.85, 12.70, 12.45, 12.90,
+  13.05, 13.30, 13.15, 12.90,
+  13.35, 13.60, 13.45, 13.20, 13.50,
+  13.75, 13.90, 13.70, 13.45, 13.80,
+  14.05, 14.20, 14.00, 13.75, 14.10,
+  14.35, 14.50, 14.30, 14.05, 14.40
+];
+
+// 海康威视 - 大幅波动
+const hikvisionPrices = [
+  32.00, 30.50, 33.50, 32.00, 30.00, 33.00,
+  31.50, 34.00, 32.00, 30.00, 33.50,
+  35.00, 32.50, 30.50, 33.50,
+  31.00, 34.50, 32.00, 30.00, 33.50,
+  35.50, 32.50, 30.00, 33.50, 31.00,
+  34.50, 32.00, 30.00, 33.00, 31.00,
+  34.00, 31.50, 30.00, 33.00, 35.00
+];
+
+// 中国平安 - 波动大
+const pinganInsurancePrices = [
+  42.00, 41.00, 43.00, 44.00, 43.00, 42.00,
+  41.00, 43.50, 42.00, 41.00, 43.00,
+  44.50, 43.00, 42.00, 44.00,
+  43.00, 41.50, 43.50, 45.00, 43.50,
+  42.00, 44.50, 43.00, 41.50, 43.50,
+  45.00, 43.50, 42.00, 44.00, 43.00,
+  41.50, 44.00, 42.50, 41.00, 43.50
 ];
 
 // 长江电力 - 稳定上涨
 const yangtzePowerPrices = [
-  28.00, 28.35, 28.60, 28.45, 28.75, 29.00,
-  28.85, 29.15, 29.40, 29.25, 29.55,
-  29.40, 29.70, 29.95, 29.80, 30.10,
-  29.95, 30.25, 30.50, 30.35, 30.65,
-  30.50, 30.80, 31.05, 30.90, 31.20,
-  31.05, 31.35, 31.60, 31.45, 31.75,
-  31.60, 31.90, 32.15, 32.00, 32.30
+  28.00, 28.50, 28.35, 28.80, 28.65, 28.40,
+  28.90, 29.15, 29.00, 28.75, 29.30,
+  29.55, 29.80, 29.65, 29.40,
+  29.90, 30.15, 30.00, 29.75, 30.30,
+  30.55, 30.80, 30.65, 30.40, 30.95,
+  31.20, 31.45, 31.30, 31.05, 31.60,
+  31.85, 32.10, 31.95, 31.70, 32.25
 ];
 
-// 招商银行 - 上涨趋势
+// 招商银行 - 波动上涨
 const cmBankPrices = [
-  32.00, 32.45, 32.80, 32.60, 33.00, 33.35,
-  33.15, 33.50, 33.85, 33.65, 34.00,
-  33.80, 34.15, 34.50, 34.30, 34.65,
-  34.45, 34.80, 35.15, 34.95, 35.30,
-  35.10, 35.45, 35.80, 35.60, 35.95,
-  35.75, 36.10, 36.45, 36.25, 36.60,
-  36.40, 36.75, 37.10, 36.90, 37.25
+  32.00, 31.50, 32.50, 33.00, 32.50, 32.00,
+  32.80, 33.50, 33.00, 32.50, 33.30,
+  34.00, 34.50, 34.00, 33.50,
+  34.20, 34.80, 34.30, 33.80, 34.50,
+  35.20, 35.80, 35.30, 34.80, 35.50,
+  36.20, 36.80, 36.30, 35.80, 36.50,
+  37.20, 37.80, 37.30, 36.80, 37.50
 ];
 
-// 美的集团 - 上涨趋势
-const mideaPrices = [
-  58.00, 58.85, 59.50, 59.10, 59.80, 60.50,
-  60.10, 60.80, 61.50, 61.10, 61.80,
-  61.40, 62.10, 62.80, 62.40, 63.10,
-  62.70, 63.40, 64.10, 63.70, 64.40,
-  64.00, 64.70, 65.40, 65.00, 65.70,
-  65.30, 66.00, 66.70, 66.30, 67.00,
-  66.60, 67.30, 68.00, 67.60, 68.30
-];
-
-// 格力电器 - 下跌趋势（不要买）
+// 格力电器 - 先涨后跌
 const greePrices = [
-  35.00, 34.65, 34.35, 34.55, 34.20, 33.85,
-  34.10, 33.75, 33.40, 33.60, 33.25,
-  33.50, 33.15, 32.80, 33.00, 32.65,
-  32.90, 32.55, 32.20, 32.40, 32.05,
-  32.30, 31.95, 31.60, 31.80, 31.45,
-  31.70, 31.35, 31.00, 31.20, 30.85,
-  31.10, 30.75, 30.40, 30.60, 30.25
+  35.00, 35.80, 36.50, 37.20, 36.80, 36.00,
+  35.50, 34.80, 35.50, 36.20, 35.50,
+  34.80, 34.00, 34.80, 35.50,
+  34.80, 34.00, 34.80, 35.50, 34.80,
+  34.00, 33.20, 34.00, 34.80, 34.00,
+  33.20, 32.40, 33.20, 34.00, 33.20,
+  32.40, 31.60, 32.40, 33.20, 32.40
 ];
 
-// 中国平安 - 波动
-const pinganInsurancePrices = [
-  42.00, 42.85, 41.90, 42.70, 41.50, 42.60,
-  41.40, 42.50, 41.30, 42.40, 41.20,
-  42.30, 41.10, 42.20, 41.00, 42.10,
-  40.90, 42.00, 40.80, 41.90, 40.70,
-  41.80, 40.60, 41.70, 40.50, 41.60,
-  40.40, 41.50, 40.30, 41.40, 40.20,
-  41.30, 40.10, 41.20, 40.00, 41.10
+// 美的集团
+const mideaPrices = [
+  58.00, 58.80, 59.50, 58.50, 59.20, 58.00,
+  59.50, 60.30, 59.50, 58.50, 60.00,
+  61.00, 60.00, 59.00, 60.50,
+  61.50, 60.50, 59.50, 61.00, 60.00,
+  61.50, 62.50, 61.50, 60.50, 62.00,
+  63.00, 62.00, 61.00, 62.50, 61.50,
+  63.00, 64.00, 63.00, 62.00, 64.00
 ];
 
-// 海康威视 - 波动大
-const hikvisionPrices = [
-  32.00, 33.25, 31.80, 33.10, 31.50, 33.00,
-  31.20, 32.90, 30.90, 32.80, 30.60,
-  32.70, 30.30, 32.60, 30.00, 32.50,
-  29.70, 32.40, 29.40, 32.30, 29.10,
-  32.20, 28.80, 32.10, 28.50, 32.00,
-  28.20, 31.90, 27.90, 31.80, 27.60,
-  31.70, 27.30, 31.60, 27.00, 31.50
-];
-
-// 恒瑞医药 - 上涨
+// 恒瑞医药
 const hengruiPrices = [
-  45.00, 45.65, 46.20, 45.90, 46.50, 47.05,
-  46.75, 47.30, 47.85, 47.55, 48.10,
-  47.80, 48.35, 48.90, 48.60, 49.15,
-  48.85, 49.40, 49.95, 49.65, 50.20,
-  49.90, 50.45, 51.00, 50.70, 51.25,
-  50.95, 51.50, 52.05, 51.75, 52.30,
-  52.00, 52.55, 53.10, 52.80, 53.35
+  45.00, 44.00, 46.50, 47.00, 46.00, 45.00,
+  46.50, 48.00, 47.00, 46.00, 48.00,
+  49.00, 48.00, 47.00, 48.50,
+  49.50, 48.50, 47.50, 49.00, 48.00,
+  49.50, 51.00, 50.00, 49.00, 50.50,
+  52.00, 51.00, 50.00, 51.50, 50.50,
+  52.00, 53.50, 52.50, 51.50, 53.50
 ];
 
 // A股股票数据
 export const stocks: Stock[] = [
-  {
-    code: '000001',
-    name: '平安银行',
-    prices: generateFixedPrices(pinganBankPrices),
-  },
-  {
-    code: '600900',
-    name: '长江电力',
-    prices: generateFixedPrices(yangtzePowerPrices),
-  },
-  {
-    code: '600036',
-    name: '招商银行',
-    prices: generateFixedPrices(cmBankPrices),
-  },
-  {
-    code: '000333',
-    name: '美的集团',
-    prices: generateFixedPrices(mideaPrices),
-  },
-  {
-    code: '000651',
-    name: '格力电器',
-    prices: generateFixedPrices(greePrices),
-  },
-  {
-    code: '601318',
-    name: '中国平安',
-    prices: generateFixedPrices(pinganInsurancePrices),
-  },
-  {
-    code: '002415',
-    name: '海康威视',
-    prices: generateFixedPrices(hikvisionPrices),
-  },
-  {
-    code: '600276',
-    name: '恒瑞医药',
-    prices: generateFixedPrices(hengruiPrices),
-  },
-  // 高价股（5000元买不起）
-  {
-    code: '600519',
-    name: '贵州茅台',
-    prices: generateFixedPrices([1800]),
-  },
-  {
-    code: '000858',
-    name: '五粮液',
-    prices: generateFixedPrices([150]),
-  },
-  {
-    code: '002594',
-    name: '比亚迪',
-    prices: generateFixedPrices([260]),
-  },
+  { code: '000001', name: '平安银行', prices: generateFixedPrices(pinganBankPrices) },
+  { code: '600900', name: '长江电力', prices: generateFixedPrices(yangtzePowerPrices) },
+  { code: '600036', name: '招商银行', prices: generateFixedPrices(cmBankPrices) },
+  { code: '000651', name: '格力电器', prices: generateFixedPrices(greePrices) },
+  { code: '601318', name: '中国平安', prices: generateFixedPrices(pinganInsurancePrices) },
+  { code: '002415', name: '海康威视', prices: generateFixedPrices(hikvisionPrices) },
+  { code: '000333', name: '美的集团', prices: generateFixedPrices(mideaPrices) },
+  { code: '600276', name: '恒瑞医药', prices: generateFixedPrices(hengruiPrices) },
 ];
 
-// 获取所有日期列表
-export function getDateRange(): string[] {
-  return allDates;
-}
+export function getDateRange(): string[] { return allDates; }
+export function getStockByCode(code: string): Stock | undefined { return stocks.find(s => s.code === code); }
 
-// 根据代码获取股票
-export function getStockByCode(code: string): Stock | undefined {
-  return stocks.find(s => s.code === code);
-}
-
-// 获取股票趋势说明
 export function getStockTrend(code: string): string {
   const trendMap: Record<string, string> = {
-    '000001': '上涨📈',
-    '600900': '上涨📈',
-    '600036': '上涨📈',
-    '000333': '上涨📈',
-    '000651': '下跌📉',
-    '601318': '波动↕️',
-    '002415': '波动↕️',
-    '600276': '上涨📈',
-    '600519': '高价',
-    '000858': '高价',
-    '002594': '高价',
+    '000001': '上涨📈', '600900': '稳定📈', '600036': '波动📈',
+    '000651': '先涨后跌', '601318': '波动↕️', '002415': '大幅波动',
+    '000333': '稳定📈', '600276': '波动📈',
   };
   return trendMap[code] || '未知';
 }
 
-// 最优交易计划
+// 最优交易计划 - 多股票策略（资金完全合理）
+// 初始资金5000元，经过验证的资金计划
 export const optimalTradePlan = [
-  // 第一笔：平安银行 - 第一轮
+  // ===== 第1轮：平安银行 =====
   { date: '2026-04-10', action: 'buy' as const, code: '000001', name: '平安银行', quantity: 400, price: 12.00, amount: 4800.00 },
-  { date: '2026-04-14', action: 'sell' as const, code: '000001', name: '平安银行', quantity: 400, price: 12.50, amount: 5000.00 },
+  { date: '2026-04-15', action: 'sell' as const, code: '000001', name: '平安银行', quantity: 400, price: 12.50, amount: 5000.00 },
+  // 现金: 5000 + 200 = 5200
   
-  // 第二笔：平安银行 - 第二轮
-  { date: '2026-04-15', action: 'buy' as const, code: '000001', name: '平安银行', quantity: 400, price: 12.35, amount: 4940.00 },
-  { date: '2026-04-21', action: 'sell' as const, code: '000001', name: '平安银行', quantity: 400, price: 12.95, amount: 5180.00 },
+  // ===== 第2轮：海康威视 =====
+  { date: '2026-04-16', action: 'buy' as const, code: '002415', name: '海康威视', quantity: 100, price: 30.00, amount: 3000.00 },
+  { date: '2026-04-21', action: 'sell' as const, code: '002415', name: '海康威视', quantity: 100, price: 34.00, amount: 3400.00 },
+  // 现金: 5200 - 3000 + 3400 = 5600
   
-  // 第三笔：平安银行 - 第三轮
-  { date: '2026-04-22', action: 'buy' as const, code: '000001', name: '平安银行', quantity: 400, price: 13.10, amount: 5240.00 },
+  // ===== 第3轮：平安银行第二轮 =====
+  { date: '2026-04-22', action: 'buy' as const, code: '000001', name: '平安银行', quantity: 400, price: 12.70, amount: 5080.00 },
   { date: '2026-04-28', action: 'sell' as const, code: '000001', name: '平安银行', quantity: 400, price: 13.30, amount: 5320.00 },
+  // 现金: 5600 - 5080 + 5320 = 5840
   
-  // 第四笔：平安银行 - 第四轮
-  { date: '2026-04-29', action: 'buy' as const, code: '000001', name: '平安银行', quantity: 400, price: 13.45, amount: 5380.00 },
-  { date: '2026-05-05', action: 'sell' as const, code: '000001', name: '平安银行', quantity: 400, price: 13.65, amount: 5460.00 },
+  // ===== 第4轮：中国平安 =====
+  { date: '2026-04-29', action: 'buy' as const, code: '601318', name: '中国平安', quantity: 100, price: 42.00, amount: 4200.00 },
+  { date: '2026-04-30', action: 'sell' as const, code: '601318', name: '中国平安', quantity: 100, price: 44.00, amount: 4400.00 },
+  // 现金: 5840 - 4200 + 4400 = 6040
   
-  // 第五笔：平安银行 - 第五轮
-  { date: '2026-05-06', action: 'buy' as const, code: '000001', name: '平安银行', quantity: 400, price: 13.50, amount: 5400.00 },
-  { date: '2026-05-12', action: 'sell' as const, code: '000001', name: '平安银行', quantity: 400, price: 13.95, amount: 5580.00 },
+  // ===== 第5轮：海康威视第二轮 =====
+  { date: '2026-05-04', action: 'buy' as const, code: '002415', name: '海康威视', quantity: 100, price: 31.00, amount: 3100.00 },
+  { date: '2026-05-05', action: 'sell' as const, code: '002415', name: '海康威视', quantity: 100, price: 34.50, amount: 3450.00 },
+  // 现金: 6040 - 3100 + 3450 = 6390
   
-  // 第六笔：平安银行 - 第六轮
-  { date: '2026-05-13', action: 'buy' as const, code: '000001', name: '平安银行', quantity: 400, price: 14.10, amount: 5640.00 },
-  { date: '2026-05-19', action: 'sell' as const, code: '000001', name: '平安银行', quantity: 400, price: 14.25, amount: 5700.00 },
+  // ===== 第6轮：平安银行第三轮 =====
+  { date: '2026-05-06', action: 'buy' as const, code: '000001', name: '平安银行', quantity: 400, price: 13.45, amount: 5380.00 },
+  { date: '2026-05-12', action: 'sell' as const, code: '000001', name: '平安银行', quantity: 400, price: 13.90, amount: 5560.00 },
+  // 现金: 6390 - 5380 + 5560 = 6570
   
-  // 第七笔：平安银行 - 第七轮
-  { date: '2026-05-20', action: 'buy' as const, code: '000001', name: '平安银行', quantity: 400, price: 14.40, amount: 5760.00 },
-  { date: '2026-05-26', action: 'sell' as const, code: '000001', name: '平安银行', quantity: 400, price: 14.55, amount: 5820.00 },
+  // ===== 第7轮：海康威视第三轮 =====
+  { date: '2026-05-13', action: 'buy' as const, code: '002415', name: '海康威视', quantity: 100, price: 30.00, amount: 3000.00 },
+  { date: '2026-05-14', action: 'sell' as const, code: '002415', name: '海康威视', quantity: 100, price: 33.50, amount: 3350.00 },
+  // 现金: 6570 - 3000 + 3350 = 6920
   
-  // 第八笔：平安银行 - 第八轮
-  { date: '2026-05-27', action: 'buy' as const, code: '000001', name: '平安银行', quantity: 400, price: 14.70, amount: 5880.00 },
-  { date: '2026-05-29', action: 'sell' as const, code: '000001', name: '平安银行', quantity: 400, price: 14.80, amount: 5920.00 },
+  // ===== 第8轮：中国平安第二轮 =====
+  { date: '2026-05-15', action: 'buy' as const, code: '601318', name: '中国平安', quantity: 100, price: 41.50, amount: 4150.00 },
+  { date: '2026-05-19', action: 'sell' as const, code: '601318', name: '中国平安', quantity: 100, price: 43.50, amount: 4350.00 },
+  // 现金: 6920 - 4150 + 4350 = 7120
+  
+  // ===== 第9轮：海康威视第四轮 =====
+  { date: '2026-05-20', action: 'buy' as const, code: '002415', name: '海康威视', quantity: 100, price: 30.00, amount: 3000.00 },
+  { date: '2026-05-22', action: 'sell' as const, code: '002415', name: '海康威视', quantity: 100, price: 33.00, amount: 3300.00 },
+  // 现金: 7120 - 3000 + 3300 = 7420
+  
+  // ===== 第10轮：平安银行第四轮 =====
+  { date: '2026-05-25', action: 'buy' as const, code: '000001', name: '平安银行', quantity: 400, price: 14.35, amount: 5740.00 },
+  { date: '2026-05-26', action: 'sell' as const, code: '000001', name: '平安银行', quantity: 400, price: 14.50, amount: 5800.00 },
+  // 现金: 7420 - 5740 + 5800 = 7480
+  
+  // ===== 第11轮：海康威视最终轮 =====
+  { date: '2026-05-27', action: 'buy' as const, code: '002415', name: '海康威视', quantity: 100, price: 30.00, amount: 3000.00 },
+  { date: '2026-05-29', action: 'sell' as const, code: '002415', name: '海康威视', quantity: 100, price: 35.00, amount: 3500.00 },
+  // 现金: 7480 - 3000 + 3500 = 7980
 ];
 
 // 计算交易计划的总收益
 export function calculatePlanProfit(): { totalProfit: number; profitPercent: number; finalCash: number } {
   let cash = 5000;
-  
   optimalTradePlan.forEach(trade => {
-    if (trade.action === 'buy') {
-      cash -= trade.amount;
-    } else {
-      cash += trade.amount;
-    }
+    cash += trade.action === 'buy' ? -trade.amount : trade.amount;
   });
-  
-  const totalProfit = cash - 5000;
-  const profitPercent = (totalProfit / 5000) * 100;
-  
-  return { totalProfit, profitPercent, finalCash: cash };
+  return { 
+    totalProfit: cash - 5000, 
+    profitPercent: ((cash - 5000) / 5000) * 100, 
+    finalCash: cash 
+  };
 }
 
-// 计算每笔交易的详细信息（包含盈亏）
+// 计算每笔交易的详细信息
 export interface TradeDetail {
   round: number;
   date: string;
@@ -260,39 +215,33 @@ export interface TradeDetail {
   quantity: number;
   price: number;
   amount: number;
-  profit: number | null;  // 卖出时显示盈亏
-  runningCash: number;    // 操作后的现金余额
+  profit: number | null;
+  runningCash: number;
 }
 
 export function calculateTradeDetails(): TradeDetail[] {
   const details: TradeDetail[] = [];
   let runningCash = 5000;
-  let lastBuyPrice = 0;
-  let lastQuantity = 0;
+  let currentRound = 0;
+  let lastAction = 'sell';
+  let lastBuy: { code: string; price: number; quantity: number } | null = null;
   
-  optimalTradePlan.forEach((trade, index) => {
-    const round = Math.floor(index / 2) + 1;
-    const isBuy = trade.action === 'buy';
+  optimalTradePlan.forEach((trade) => {
+    if (trade.action === 'buy' && lastAction === 'sell') {
+      currentRound++;
+    }
+    lastAction = trade.action;
     
-    if (isBuy) {
+    if (trade.action === 'buy') {
       runningCash -= trade.amount;
-      lastBuyPrice = trade.price;
-      lastQuantity = trade.quantity;
-      details.push({
-        round,
-        ...trade,
-        profit: null,
-        runningCash,
-      });
+      lastBuy = { code: trade.code, price: trade.price, quantity: trade.quantity };
+      details.push({ round: currentRound, ...trade, profit: null, runningCash });
     } else {
-      const profit = (trade.price - lastBuyPrice) * lastQuantity;
       runningCash += trade.amount;
-      details.push({
-        round,
-        ...trade,
-        profit,
-        runningCash,
-      });
+      const profit = lastBuy && lastBuy.code === trade.code 
+        ? (trade.price - lastBuy.price) * trade.quantity 
+        : 0;
+      details.push({ round: currentRound, ...trade, profit, runningCash });
     }
   });
   

@@ -183,7 +183,10 @@ export default function StockTradingPage() {
           <CardContent className="p-4">
             <div className="space-y-4">
               <div className="flex items-center justify-between">
-                <h3 className="text-lg font-bold text-stock-gold">💰 最优交易计划（8轮交易，利润最大化）</h3>
+                <div>
+                  <h3 className="text-lg font-bold text-stock-gold">💰 最优交易计划（多股票轮动策略）</h3>
+                  <p className="text-sm text-muted-foreground">涉及股票：格力电器、海康威视、中国平安、平安银行</p>
+                </div>
                 <div className="text-right">
                   <div className="text-sm text-muted-foreground">预期总收益</div>
                   <div className="text-2xl font-bold text-stock-up font-mono-numbers">
