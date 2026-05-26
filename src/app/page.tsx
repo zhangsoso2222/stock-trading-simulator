@@ -11,6 +11,7 @@ import { Separator } from '@/components/ui/separator';
 import { toast } from 'sonner';
 import type { AccountState, StockQuote, ProfitStats, Position, TradeRecord } from '@/lib/types';
 import { INITIAL_CASH, TRADE_START_DATE, TRADE_END_DATE, SETTLEMENT_DATE } from '@/lib/trading';
+import { getStockTrend } from '@/lib/stock-data';
 
 export default function StockTradingPage() {
   // 状态管理
@@ -174,6 +175,37 @@ export default function StockTradingPage() {
   return (
     <div className="min-h-screen bg-background p-4">
       <div className="max-w-7xl mx-auto space-y-4">
+        {/* 最优交易策略提示 */}
+        <Card className="glass-card border-stock-gold/50">
+          <CardContent className="p-4">
+            <div className="space-y-2">
+              <h3 className="text-lg font-bold text-stock-gold">💰 最优交易方案（初始资金5000元）</h3>
+              <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4 text-sm">
+                <div className="bg-secondary/50 p-3 rounded-lg">
+                  <div className="font-semibold text-stock-up">第一步：买入平安银行</div>
+                  <div className="text-muted-foreground">2026-04-10 买入 400股（4手）</div>
+                  <div className="font-mono-numbers">约 ¥4,800</div>
+                </div>
+                <div className="bg-secondary/50 p-3 rounded-lg">
+                  <div className="font-semibold text-stock-up">第二步：持有等待</div>
+                  <div className="text-muted-foreground">价格持续上涨📈</div>
+                  <div className="font-mono-numbers">切换日期观察涨幅</div>
+                </div>
+                <div className="bg-secondary/50 p-3 rounded-lg">
+                  <div className="font-semibold text-stock-gold">第三步：高价卖出</div>
+                  <div className="text-muted-foreground">2026-05-26~29 卖出 400股</div>
+                  <div className="font-mono-numbers">预期盈利 ~¥500+</div>
+                </div>
+                <div className="bg-secondary/50 p-3 rounded-lg">
+                  <div className="font-semibold">🎯 推荐股票</div>
+                  <div className="text-stock-up">上涨📈：平安银行、长江电力、招商银行、美的集团</div>
+                  <div className="text-stock-down">避开📉：格力电器、牧原股份</div>
+                </div>
+              </div>
+            </div>
+          </CardContent>
+        </Card>
+        
         {/* 顶部状态栏 */}
         <Card className="glass-card">
           <CardContent className="p-4">
@@ -247,7 +279,10 @@ export default function StockTradingPage() {
                   >
                     <div className="flex justify-between items-center">
                       <div>
-                        <div className="font-semibold">{quote.code}</div>
+                        <div className="font-semibold flex items-center gap-2">
+                          {quote.code}
+                          <span className="text-xs">{getStockTrend(quote.code)}</span>
+                        </div>
                         <div className="text-sm text-muted-foreground">{quote.name}</div>
                       </div>
                       <div className="text-right">
