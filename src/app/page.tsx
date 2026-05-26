@@ -234,7 +234,7 @@ export default function StockTradingPage() {
               <CardTitle>股票行情</CardTitle>
             </CardHeader>
             <CardContent>
-              <div className="space-y-2 max-h-[400px] overflow-y-auto">
+              <div className="space-y-2">
                 {quotes.map(quote => (
                   <div
                     key={quote.code}
