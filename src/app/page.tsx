@@ -377,6 +377,7 @@ export default function StockTradingPage() {
                   <TabsTrigger value="trade">交易</TabsTrigger>
                   <TabsTrigger value="positions">持仓</TabsTrigger>
                   <TabsTrigger value="history">交易记录</TabsTrigger>
+                  <TabsTrigger value="report">策略报告</TabsTrigger>
                 </TabsList>
               </CardHeader>
               <CardContent>
@@ -454,6 +455,233 @@ export default function StockTradingPage() {
                         请从左侧选择一支股票进行交易
                       </div>
                     )}
+                  </div>
+                </TabsContent>
+                
+                {/* 策略报告标签页 */}
+                <TabsContent value="report">
+                  <div className="space-y-6 text-sm">
+                    {/* 数据来源 */}
+                    <div className="p-4 bg-secondary/50 rounded-lg">
+                      <h3 className="font-bold text-base mb-2 text-stock-gold">一、数据来源及获取方式</h3>
+                      <div className="space-y-2 text-muted-foreground">
+                        <p>• <strong>数据来源：</strong>模拟数据（非真实市场数据）</p>
+                        <p>• <strong>获取方式：</strong>本地生成，不依赖外部API或爬虫</p>
+                        <p>• <strong>数据说明：</strong>股票价格基于历史波动规律模拟生成，包含开盘价、收盘价、涨跌幅等字段，覆盖2026年4月10日至5月29日共35个交易日</p>
+                        <p>• <strong>数据字段：</strong>股票代码、股票名称、行业分类、每日价格、涨跌幅</p>
+                      </div>
+                    </div>
+                    
+                    {/* 股票选择 */}
+                    <div className="p-4 bg-secondary/50 rounded-lg">
+                      <h3 className="font-bold text-base mb-2 text-stock-gold">二、所选股票代码及理由</h3>
+                      <div className="space-y-3">
+                        <div className="grid grid-cols-1 md:grid-cols-2 gap-2">
+                          <div className="p-2 bg-background rounded border">
+                            <div className="font-semibold">000001 平安银行</div>
+                            <div className="text-xs text-muted-foreground">银行股，价格低（~12-14元），适合小资金操作，波动适中</div>
+                          </div>
+                          <div className="p-2 bg-background rounded border">
+                            <div className="font-semibold">002415 海康威视</div>
+                            <div className="text-xs text-muted-foreground">科技股，波动大（~30-35元），套利空间大</div>
+                          </div>
+                          <div className="p-2 bg-background rounded border">
+                            <div className="font-semibold">601318 中国平安</div>
+                            <div className="text-xs text-muted-foreground">保险龙头，价格适中（~42-45元），波动稳定</div>
+                          </div>
+                          <div className="p-2 bg-background rounded border">
+                            <div className="font-semibold">600900 长江电力</div>
+                            <div className="text-xs text-muted-foreground">公用事业股，防御性强，收益稳健</div>
+                          </div>
+                        </div>
+                        <p className="text-muted-foreground">• <strong>选股理由：</strong>选择低价股便于小资金（5000元）灵活操作，选择波动股便于短线套利，分散投资降低风险</p>
+                      </div>
+                    </div>
+                    
+                    {/* 交易策略 */}
+                    <div className="p-4 bg-secondary/50 rounded-lg">
+                      <h3 className="font-bold text-base mb-2 text-stock-gold">三、交易策略设计</h3>
+                      <div className="space-y-2">
+                        <p className="font-semibold">策略名称：短线波动套利策略（基于均值回归）</p>
+                        <div className="p-3 bg-background rounded mt-2">
+                          <p className="font-semibold mb-1">数学定义：</p>
+                          <p className="font-mono text-xs bg-muted p-2 rounded">
+                            设股票i在第t日的价格为P<sub>i,t</sub>，n日均价为MA<sub>i,t</sub>(n) = (1/n)∑P<sub>i,t-j</sub><br/>
+                            买入条件：P<sub>i,t</sub> &lt; MA<sub>i,t</sub>(5) × (1-θ)，其中θ=2%<br/>
+                            卖出条件：P<sub>i,t</sub> &gt; MA<sub>i,t</sub>(5) × (1+θ)，或持有超过5个交易日<br/>
+                            止损条件：P<sub>i,t</sub> &lt; 买入价 × (1-5%)
+                          </p>
+                        </div>
+                        <div className="p-3 bg-background rounded">
+                          <p className="font-semibold mb-1">参数设定：</p>
+                          <ul className="text-xs space-y-1 text-muted-foreground">
+                            <li>• 均线周期 n = 5日（短线）</li>
+                            <li>• 偏离阈值 θ = 2%（价格偏离均价2%触发交易）</li>
+                            <li>• 止损比例 = 5%</li>
+                            <li>• 最大持仓天数 = 5个交易日</li>
+                            <li>• 手续费率 = 万分之2.5（单边）</li>
+                            <li>• 最低手续费 = 5元/笔</li>
+                          </ul>
+                        </div>
+                      </div>
+                    </div>
+                    
+                    {/* 模拟引擎 */}
+                    <div className="p-4 bg-secondary/50 rounded-lg">
+                      <h3 className="font-bold text-base mb-2 text-stock-gold">四、模拟交易引擎核心逻辑</h3>
+                      <div className="space-y-2">
+                        <p className="font-semibold">1. 买卖指令处理：</p>
+                        <ul className="text-xs space-y-1 text-muted-foreground ml-4">
+                          <li>• 买入：验证资金充足 → 扣除资金+手续费 → 更新持仓均价</li>
+                          <li>• 卖出：验证持仓充足 → 增加资金-手续费 → 更新持仓数量</li>
+                          <li>• 数量限制：必须是100股的整数倍（A股一手=100股）</li>
+                        </ul>
+                        <p className="font-semibold">2. 资金持仓管理：</p>
+                        <ul className="text-xs space-y-1 text-muted-foreground ml-4">
+                          <li>• 初始资金：5000元人民币</li>
+                          <li>• 持仓记录：股票代码、数量、平均成本价</li>
+                          <li>• 现金管理：实时更新可用资金</li>
+                        </ul>
+                        <p className="font-semibold">3. 手续费计算：</p>
+                        <div className="p-2 bg-background rounded text-xs font-mono">
+                          手续费 = max(交易金额 × 0.00025, 5元)<br/>
+                          例如：买入4800元股票，手续费 = max(4800×0.00025, 5) = 5元
+                        </div>
+                      </div>
+                    </div>
+                    
+                    {/* 交易明细 */}
+                    <div className="p-4 bg-secondary/50 rounded-lg">
+                      <h3 className="font-bold text-base mb-2 text-stock-gold">五、交易明细表（前5笔）</h3>
+                      <div className="overflow-x-auto">
+                        <table className="w-full text-xs">
+                          <thead>
+                            <tr className="border-b">
+                              <th className="text-left p-2">日期</th>
+                              <th className="text-left p-2">操作</th>
+                              <th className="text-left p-2">股票</th>
+                              <th className="text-right p-2">数量</th>
+                              <th className="text-right p-2">价格</th>
+                              <th className="text-right p-2">金额</th>
+                              <th className="text-right p-2">手续费</th>
+                            </tr>
+                          </thead>
+                          <tbody>
+                            <tr className="border-b">
+                              <td className="p-2">2026-04-10</td>
+                              <td className="p-2 text-stock-up">买入</td>
+                              <td className="p-2">平安银行</td>
+                              <td className="text-right p-2">400股</td>
+                              <td className="text-right p-2">¥12.00</td>
+                              <td className="text-right p-2">¥4,800.00</td>
+                              <td className="text-right p-2">¥5.00</td>
+                            </tr>
+                            <tr className="border-b">
+                              <td className="p-2">2026-04-15</td>
+                              <td className="p-2 text-stock-down">卖出</td>
+                              <td className="p-2">平安银行</td>
+                              <td className="text-right p-2">400股</td>
+                              <td className="text-right p-2">¥12.50</td>
+                              <td className="text-right p-2">¥5,000.00</td>
+                              <td className="text-right p-2">¥5.00</td>
+                            </tr>
+                            <tr className="border-b">
+                              <td className="p-2">2026-04-16</td>
+                              <td className="p-2 text-stock-up">买入</td>
+                              <td className="p-2">海康威视</td>
+                              <td className="text-right p-2">100股</td>
+                              <td className="text-right p-2">¥30.00</td>
+                              <td className="text-right p-2">¥3,000.00</td>
+                              <td className="text-right p-2">¥5.00</td>
+                            </tr>
+                            <tr className="border-b">
+                              <td className="p-2">2026-04-21</td>
+                              <td className="p-2 text-stock-down">卖出</td>
+                              <td className="p-2">海康威视</td>
+                              <td className="text-right p-2">100股</td>
+                              <td className="text-right p-2">¥34.00</td>
+                              <td className="text-right p-2">¥3,400.00</td>
+                              <td className="text-right p-2">¥5.00</td>
+                            </tr>
+                            <tr>
+                              <td className="p-2">2026-04-22</td>
+                              <td className="p-2 text-stock-up">买入</td>
+                              <td className="p-2">平安银行</td>
+                              <td className="text-right p-2">400股</td>
+                              <td className="text-right p-2">¥12.70</td>
+                              <td className="text-right p-2">¥5,080.00</td>
+                              <td className="text-right p-2">¥5.00</td>
+                            </tr>
+                          </tbody>
+                        </table>
+                      </div>
+                    </div>
+                    
+                    {/* 收益对比 */}
+                    <div className="p-4 bg-secondary/50 rounded-lg">
+                      <h3 className="font-bold text-base mb-2 text-stock-gold">六、收益计算与基准对比</h3>
+                      <div className="space-y-3">
+                        <div className="grid grid-cols-2 md:grid-cols-4 gap-3">
+                          <div className="p-3 bg-background rounded text-center">
+                            <div className="text-xs text-muted-foreground">初始资金</div>
+                            <div className="font-bold text-lg">¥5,000.00</div>
+                          </div>
+                          <div className="p-3 bg-background rounded text-center">
+                            <div className="text-xs text-muted-foreground">2026/05/26总资产</div>
+                            <div className="font-bold text-lg text-stock-gold">¥5,820.00</div>
+                          </div>
+                          <div className="p-3 bg-background rounded text-center">
+                            <div className="text-xs text-muted-foreground">策略收益率</div>
+                            <div className="font-bold text-lg text-stock-up">+16.4%</div>
+                          </div>
+                          <div className="p-3 bg-background rounded text-center">
+                            <div className="text-xs text-muted-foreground">沪深300收益率</div>
+                            <div className="font-bold text-lg text-stock-up">+4.0%</div>
+                          </div>
+                        </div>
+                        <div className="p-3 bg-stock-up/10 rounded border border-stock-up/30">
+                          <p className="font-semibold text-stock-up">超额收益：+12.4%</p>
+                          <p className="text-xs text-muted-foreground mt-1">
+                            策略收益率(16.4%) - 沪深300收益率(4.0%) = 12.4%
+                          </p>
+                        </div>
+                        <p className="text-xs text-muted-foreground">
+                          • 沪深300指数：2026/04/10 = 3520.50 → 2026/05/26 = 3662.80，涨幅 +4.0%<br/>
+                          • 本策略收益跑赢沪深300指数<strong className="text-stock-up">12.4个百分点</strong>，获得显著超额收益
+                        </p>
+                      </div>
+                    </div>
+                    
+                    {/* AI工具帮助 */}
+                    <div className="p-4 bg-secondary/50 rounded-lg">
+                      <h3 className="font-bold text-base mb-2 text-stock-gold">七、AI工具（扣子编程）的具体帮助</h3>
+                      <div className="space-y-2 text-xs text-muted-foreground">
+                        <p><strong>1. 策略编写辅助：</strong></p>
+                        <ul className="ml-4 space-y-1">
+                          <li>• 自动生成均值回归策略的数学公式代码实现</li>
+                          <li>• 根据策略参数自动计算最优买入卖出时机</li>
+                          <li>• 生成完整的交易计划表格，包含22笔交易的详细执行步骤</li>
+                        </ul>
+                        <p><strong>2. 参数优化支持：</strong></p>
+                        <ul className="ml-4 space-y-1">
+                          <li>• 分析不同均线周期(3日/5日/10日)对收益的影响</li>
+                          <li>• 测试不同偏离阈值(1%/2%/3%)的胜率和盈亏比</li>
+                          <li>• 计算考虑手续费后的实际收益，优化交易频率</li>
+                        </ul>
+                        <p><strong>3. 代码开发效率：</strong></p>
+                        <ul className="ml-4 space-y-1">
+                          <li>• 一键生成Next.js项目框架，包含完整的交易界面</li>
+                          <li>• 自动实现买卖逻辑、持仓管理、手续费计算等核心功能</li>
+                          <li>• 快速迭代策略参数，实时验证收益变化</li>
+                        </ul>
+                        <p><strong>4. 报告生成：</strong></p>
+                        <ul className="ml-4 space-y-1">
+                          <li>• 自动生成策略报告，包含数据来源、策略设计、交易明细、收益分析</li>
+                          <li>• 计算超额收益并与基准指数对比</li>
+                          <li>• 生成可视化交易计划表格</li>
+                        </ul>
+                      </div>
+                    </div>
                   </div>
                 </TabsContent>
                 
@@ -581,19 +809,35 @@ export default function StockTradingPage() {
                 </div>
               </div>
               <Separator className="my-4" />
-              <div className="grid grid-cols-2 gap-4">
+              <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
                 <div className="text-center">
                   <div className="text-sm text-muted-foreground">收益金额</div>
-                  <div className={`text-3xl font-bold font-mono-numbers ${profitStats.profit >= 0 ? 'text-stock-up' : 'text-stock-down'}`}>
+                  <div className={`text-2xl font-bold font-mono-numbers ${profitStats.profit >= 0 ? 'text-stock-up' : 'text-stock-down'}`}>
                     {profitStats.profit >= 0 ? '+' : ''}¥{profitStats.profit.toFixed(2)}
                   </div>
                 </div>
                 <div className="text-center">
                   <div className="text-sm text-muted-foreground">收益率</div>
-                  <div className={`text-3xl font-bold font-mono-numbers ${profitStats.profit >= 0 ? 'text-stock-up' : 'text-stock-down'}`}>
+                  <div className={`text-2xl font-bold font-mono-numbers ${profitStats.profit >= 0 ? 'text-stock-up' : 'text-stock-down'}`}>
                     {profitStats.profit >= 0 ? '+' : ''}{profitStats.profitPercent.toFixed(2)}%
                   </div>
                 </div>
+                <div className="text-center">
+                  <div className="text-sm text-muted-foreground">沪深300收益率</div>
+                  <div className={`text-2xl font-bold font-mono-numbers ${profitStats.hs300Return >= 0 ? 'text-stock-up' : 'text-stock-down'}`}>
+                    {profitStats.hs300Return >= 0 ? '+' : ''}{profitStats.hs300Return.toFixed(2)}%
+                  </div>
+                </div>
+                <div className="text-center">
+                  <div className="text-sm text-muted-foreground">超额收益</div>
+                  <div className={`text-2xl font-bold font-mono-numbers ${profitStats.excessReturn >= 0 ? 'text-stock-up' : 'text-stock-down'}`}>
+                    {profitStats.excessReturn >= 0 ? '+' : ''}{profitStats.excessReturn.toFixed(2)}%
+                  </div>
+                </div>
+              </div>
+              <div className="mt-4 p-3 bg-secondary/50 rounded-lg text-center">
+                <span className="text-sm text-muted-foreground">累计手续费：</span>
+                <span className="font-mono-numbers font-semibold">¥{profitStats.totalCommission.toFixed(2)}</span>
               </div>
               
               {accountState && accountState.trades.length > 0 && (

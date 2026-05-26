@@ -1,11 +1,12 @@
 // 交易管理核心逻辑
 import type { AccountState, Position, TradeRecord, TradeRequest, StockQuote, ProfitStats } from './types';
-import { stocks, getStockByCode } from './stock-data';
+import { stocks, getStockByCode, hs300Index } from './stock-data';
 
 const INITIAL_CASH = 5000; // 初始资金5000元
 const TRADE_START_DATE = '2026-04-10';
 const TRADE_END_DATE = '2026-05-29';
 const SETTLEMENT_DATE = '2026-05-30'; // 结算日期
+const COMMISSION_RATE = 0.00025; // 手续费率：万分之2.5
 
 // 生成唯一ID
 function generateId(): string {
@@ -18,6 +19,13 @@ function getCurrentTime(): string {
   return now.toTimeString().split(' ')[0];
 }
 
+// 计算手续费
+function calculateCommission(amount: number): number {
+  const commission = amount * COMMISSION_RATE;
+  // 最低手续费5元
+  return Math.max(commission, 5);
+}
+
 // 初始化账户状态
 export function initAccountState(): AccountState {
   return {
@@ -25,6 +33,7 @@ export function initAccountState(): AccountState {
     positions: [],
     trades: [],
     currentDate: TRADE_START_DATE,
+    totalCommission: 0,
   };
 }
 
@@ -84,10 +93,16 @@ export function buy(
   }
   
   const amount = price * request.quantity;
+  const commission = calculateCommission(amount);
+  const totalCost = amount + commission;
   
-  // 检查资金是否足够
-  if (state.cash < amount) {
-    return { success: false, message: `资金不足，需要 ${amount.toFixed(2)} 元，可用 ${state.cash.toFixed(2)} 元`, newState: state };
+  // 检查资金是否足够（包含手续费）
+  if (state.cash < totalCost) {
+    return { 
+      success: false, 
+      message: `资金不足，需要 ${totalCost.toFixed(2)} 元（含手续费 ${commission.toFixed(2)} 元），可用 ${state.cash.toFixed(2)} 元`, 
+      newState: state 
+    };
   }
   
   // 创建交易记录
@@ -101,6 +116,7 @@ export function buy(
     quantity: request.quantity,
     price,
     amount,
+    commission,
   };
   
   // 更新持仓
@@ -110,8 +126,8 @@ export function buy(
   if (existingPosition) {
     // 计算新的平均价格
     const totalQuantity = existingPosition.quantity + request.quantity;
-    const totalCost = existingPosition.avgPrice * existingPosition.quantity + amount;
-    const newAvgPrice = totalCost / totalQuantity;
+    const totalCost_position = existingPosition.avgPrice * existingPosition.quantity + amount;
+    const newAvgPrice = totalCost_position / totalQuantity;
     
     newPositions = state.positions.map(p =>
       p.code === stock.code
@@ -131,15 +147,16 @@ export function buy(
   }
   
   const newState: AccountState = {
-    cash: state.cash - amount,
+    cash: state.cash - totalCost,
     positions: newPositions,
     trades: [...state.trades, trade],
     currentDate: date,
+    totalCommission: state.totalCommission + commission,
   };
   
   return {
     success: true,
-    message: `买入成功：${stock.name} ${request.quantity}股，单价 ${price.toFixed(2)} 元，共 ${amount.toFixed(2)} 元`,
+    message: `买入成功：${stock.name} ${request.quantity}股，单价 ${price.toFixed(2)} 元，金额 ${amount.toFixed(2)} 元，手续费 ${commission.toFixed(2)} 元`,
     newState,
   };
 }
@@ -177,6 +194,7 @@ export function sell(
   }
   
   const amount = price * request.quantity;
+  const commission = calculateCommission(amount);
   
   // 创建交易记录
   const trade: TradeRecord = {
@@ -189,6 +207,7 @@ export function sell(
     quantity: request.quantity,
     price,
     amount,
+    commission,
   };
   
   // 更新持仓
@@ -206,15 +225,16 @@ export function sell(
   }
   
   const newState: AccountState = {
-    cash: state.cash + amount,
+    cash: state.cash + amount - commission,
     positions: newPositions,
     trades: [...state.trades, trade],
     currentDate: date,
+    totalCommission: state.totalCommission + commission,
   };
   
   return {
     success: true,
-    message: `卖出成功：${stock.name} ${request.quantity}股，单价 ${price.toFixed(2)} 元，共 ${amount.toFixed(2)} 元`,
+    message: `卖出成功：${stock.name} ${request.quantity}股，单价 ${price.toFixed(2)} 元，金额 ${amount.toFixed(2)} 元，手续费 ${commission.toFixed(2)} 元`,
     newState,
   };
 }
@@ -236,14 +256,25 @@ export function calculateProfit(state: AccountState, date: string): ProfitStats 
   const profit = totalAssets - INITIAL_CASH;
   const profitPercent = (profit / INITIAL_CASH) * 100;
   
+  // 计算沪深300同期收益率
+  const hs300Start = hs300Index[TRADE_START_DATE] || 3500;
+  const hs300End = hs300Index[date] || hs300Index[TRADE_END_DATE] || 3600;
+  const hs300Return = ((hs300End - hs300Start) / hs300Start) * 100;
+  
+  // 计算超额收益
+  const excessReturn = profitPercent - hs300Return;
+  
   return {
     totalAssets,
     cash: state.cash,
     positionValue,
     profit,
     profitPercent,
+    totalCommission: state.totalCommission,
+    hs300Return,
+    excessReturn,
   };
 }
 
 // 导出常量
-export { INITIAL_CASH, TRADE_START_DATE, TRADE_END_DATE, SETTLEMENT_DATE };
+export { INITIAL_CASH, TRADE_START_DATE, TRADE_END_DATE, SETTLEMENT_DATE, COMMISSION_RATE };

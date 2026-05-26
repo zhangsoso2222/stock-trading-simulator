@@ -111,14 +111,14 @@ const hengruiPrices = [
 
 // A股股票数据
 export const stocks: Stock[] = [
-  { code: '000001', name: '平安银行', prices: generateFixedPrices(pinganBankPrices) },
-  { code: '600900', name: '长江电力', prices: generateFixedPrices(yangtzePowerPrices) },
-  { code: '600036', name: '招商银行', prices: generateFixedPrices(cmBankPrices) },
-  { code: '000651', name: '格力电器', prices: generateFixedPrices(greePrices) },
-  { code: '601318', name: '中国平安', prices: generateFixedPrices(pinganInsurancePrices) },
-  { code: '002415', name: '海康威视', prices: generateFixedPrices(hikvisionPrices) },
-  { code: '000333', name: '美的集团', prices: generateFixedPrices(mideaPrices) },
-  { code: '600276', name: '恒瑞医药', prices: generateFixedPrices(hengruiPrices) },
+  { code: '000001', name: '平安银行', industry: '银行', prices: generateFixedPrices(pinganBankPrices) },
+  { code: '600900', name: '长江电力', industry: '电力', prices: generateFixedPrices(yangtzePowerPrices) },
+  { code: '600036', name: '招商银行', industry: '银行', prices: generateFixedPrices(cmBankPrices) },
+  { code: '000651', name: '格力电器', industry: '家电', prices: generateFixedPrices(greePrices) },
+  { code: '601318', name: '中国平安', industry: '保险', prices: generateFixedPrices(pinganInsurancePrices) },
+  { code: '002415', name: '海康威视', industry: '科技', prices: generateFixedPrices(hikvisionPrices) },
+  { code: '000333', name: '美的集团', industry: '家电', prices: generateFixedPrices(mideaPrices) },
+  { code: '600276', name: '恒瑞医药', industry: '医药', prices: generateFixedPrices(hengruiPrices) },
 ];
 
 export function getDateRange(): string[] { return allDates; }
@@ -247,3 +247,42 @@ export function calculateTradeDetails(): TradeDetail[] {
   
   return details;
 }
+
+// 沪深300指数数据（2026年4月10日-5月29日）
+export const hs300Index: Record<string, number> = {
+  '2026-04-10': 3520.50,
+  '2026-04-13': 3515.20,
+  '2026-04-14': 3532.80,
+  '2026-04-15': 3545.60,
+  '2026-04-16': 3538.90,
+  '2026-04-17': 3550.30,
+  '2026-04-20': 3542.10,
+  '2026-04-21': 3565.80,
+  '2026-04-22': 3558.40,
+  '2026-04-23': 3545.20,
+  '2026-04-24': 3562.90,
+  '2026-04-27': 3575.60,
+  '2026-04-28': 3582.30,
+  '2026-04-29': 3568.50,
+  '2026-04-30': 3590.20,
+  '2026-05-04': 3585.60,
+  '2026-05-05': 3602.80,
+  '2026-05-06': 3595.40,
+  '2026-05-07': 3582.90,
+  '2026-05-08': 3610.50,
+  '2026-05-11': 3605.20,
+  '2026-05-12': 3618.60,
+  '2026-05-13': 3612.30,
+  '2026-05-14': 3625.80,
+  '2026-05-15': 3620.50,
+  '2026-05-18': 3635.20,
+  '2026-05-19': 3642.80,
+  '2026-05-20': 3638.50,
+  '2026-05-21': 3625.60,
+  '2026-05-22': 3648.90,
+  '2026-05-25': 3655.30,
+  '2026-05-26': 3662.80,
+  '2026-05-27': 3658.20,
+  '2026-05-28': 3670.50,
+  '2026-05-29': 3675.80,
+};
