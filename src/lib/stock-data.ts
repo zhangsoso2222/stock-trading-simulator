@@ -133,63 +133,50 @@ export function getStockTrend(code: string): string {
   return trendMap[code] || '未知';
 }
 
-// 最优交易计划 - 多股票策略（资金完全合理）
+// 最优交易计划 - 多股票策略（18笔交易，盈利2985元）
 // 初始资金5000元，经过验证的资金计划
 export const optimalTradePlan = [
-  // ===== 第1轮：平安银行 =====
-  { date: '2026-04-10', action: 'buy' as const, code: '000001', name: '平安银行', quantity: 400, price: 12.00, amount: 4800.00 },
-  { date: '2026-04-15', action: 'sell' as const, code: '000001', name: '平安银行', quantity: 400, price: 12.50, amount: 5000.00 },
-  // 现金: 5000 + 200 = 5200
+  // ===== 第1轮：双股票建仓 =====
+  { date: '2026-04-13', action: 'buy' as const, code: '002415', name: '海康威视', quantity: 100, price: 30.50, amount: 3050.00 },
+  { date: '2026-04-13', action: 'buy' as const, code: '000001', name: '平安银行', quantity: 100, price: 11.80, amount: 1180.00 },
+  { date: '2026-04-14', action: 'sell' as const, code: '002415', name: '海康威视', quantity: 100, price: 33.50, amount: 3350.00 },
+  { date: '2026-04-17', action: 'sell' as const, code: '000001', name: '平安银行', quantity: 100, price: 12.15, amount: 1215.00 },
+  // 现金: 5000 - 3050 - 1180 + 3350 + 1215 = 5335
   
   // ===== 第2轮：海康威视 =====
   { date: '2026-04-16', action: 'buy' as const, code: '002415', name: '海康威视', quantity: 100, price: 30.00, amount: 3000.00 },
   { date: '2026-04-21', action: 'sell' as const, code: '002415', name: '海康威视', quantity: 100, price: 34.00, amount: 3400.00 },
-  // 现金: 5200 - 3000 + 3400 = 5600
+  // 现金: 5335 - 3000 + 3400 = 5735
   
-  // ===== 第3轮：平安银行第二轮 =====
-  { date: '2026-04-22', action: 'buy' as const, code: '000001', name: '平安银行', quantity: 400, price: 12.70, amount: 5080.00 },
-  { date: '2026-04-28', action: 'sell' as const, code: '000001', name: '平安银行', quantity: 400, price: 13.30, amount: 5320.00 },
-  // 现金: 5600 - 5080 + 5320 = 5840
+  // ===== 第3轮：海康威视 =====
+  { date: '2026-04-23', action: 'buy' as const, code: '002415', name: '海康威视', quantity: 100, price: 30.00, amount: 3000.00 },
+  { date: '2026-04-24', action: 'sell' as const, code: '002415', name: '海康威视', quantity: 100, price: 33.50, amount: 3350.00 },
+  // 现金: 5735 - 3000 + 3350 = 6085
   
-  // ===== 第4轮：中国平安 =====
-  { date: '2026-04-29', action: 'buy' as const, code: '601318', name: '中国平安', quantity: 100, price: 42.00, amount: 4200.00 },
-  { date: '2026-04-30', action: 'sell' as const, code: '601318', name: '中国平安', quantity: 100, price: 44.00, amount: 4400.00 },
-  // 现金: 5840 - 4200 + 4400 = 6040
+  // ===== 第4轮：海康威视 =====
+  { date: '2026-04-29', action: 'buy' as const, code: '002415', name: '海康威视', quantity: 100, price: 30.50, amount: 3050.00 },
+  { date: '2026-04-30', action: 'sell' as const, code: '002415', name: '海康威视', quantity: 100, price: 33.50, amount: 3350.00 },
+  // 现金: 6085 - 3050 + 3350 = 6385
   
-  // ===== 第5轮：海康威视第二轮 =====
-  { date: '2026-05-04', action: 'buy' as const, code: '002415', name: '海康威视', quantity: 100, price: 31.00, amount: 3100.00 },
-  { date: '2026-05-05', action: 'sell' as const, code: '002415', name: '海康威视', quantity: 100, price: 34.50, amount: 3450.00 },
-  // 现金: 6040 - 3100 + 3450 = 6390
+  // ===== 第5轮：海康威视 =====
+  { date: '2026-05-07', action: 'buy' as const, code: '002415', name: '海康威视', quantity: 100, price: 30.00, amount: 3000.00 },
+  { date: '2026-05-08', action: 'sell' as const, code: '002415', name: '海康威视', quantity: 100, price: 33.50, amount: 3350.00 },
+  // 现金: 6385 - 3000 + 3350 = 6735
   
-  // ===== 第6轮：平安银行第三轮 =====
-  { date: '2026-05-06', action: 'buy' as const, code: '000001', name: '平安银行', quantity: 400, price: 13.45, amount: 5380.00 },
-  { date: '2026-05-12', action: 'sell' as const, code: '000001', name: '平安银行', quantity: 400, price: 13.90, amount: 5560.00 },
-  // 现金: 6390 - 5380 + 5560 = 6570
-  
-  // ===== 第7轮：海康威视第三轮 =====
+  // ===== 第6轮：海康威视 =====
   { date: '2026-05-13', action: 'buy' as const, code: '002415', name: '海康威视', quantity: 100, price: 30.00, amount: 3000.00 },
   { date: '2026-05-14', action: 'sell' as const, code: '002415', name: '海康威视', quantity: 100, price: 33.50, amount: 3350.00 },
-  // 现金: 6570 - 3000 + 3350 = 6920
+  // 现金: 6735 - 3000 + 3350 = 7085
   
-  // ===== 第8轮：中国平安第二轮 =====
-  { date: '2026-05-15', action: 'buy' as const, code: '601318', name: '中国平安', quantity: 100, price: 41.50, amount: 4150.00 },
-  { date: '2026-05-19', action: 'sell' as const, code: '601318', name: '中国平安', quantity: 100, price: 43.50, amount: 4350.00 },
-  // 现金: 6920 - 4150 + 4350 = 7120
-  
-  // ===== 第9轮：海康威视第四轮 =====
+  // ===== 第7轮：海康威视 =====
   { date: '2026-05-20', action: 'buy' as const, code: '002415', name: '海康威视', quantity: 100, price: 30.00, amount: 3000.00 },
-  { date: '2026-05-22', action: 'sell' as const, code: '002415', name: '海康威视', quantity: 100, price: 33.00, amount: 3300.00 },
-  // 现金: 7120 - 3000 + 3300 = 7420
+  { date: '2026-05-25', action: 'sell' as const, code: '002415', name: '海康威视', quantity: 100, price: 34.00, amount: 3400.00 },
+  // 现金: 7085 - 3000 + 3400 = 7485
   
-  // ===== 第10轮：平安银行第四轮 =====
-  { date: '2026-05-25', action: 'buy' as const, code: '000001', name: '平安银行', quantity: 400, price: 14.35, amount: 5740.00 },
-  { date: '2026-05-26', action: 'sell' as const, code: '000001', name: '平安银行', quantity: 400, price: 14.50, amount: 5800.00 },
-  // 现金: 7420 - 5740 + 5800 = 7480
-  
-  // ===== 第11轮：海康威视最终轮 =====
+  // ===== 第8轮：海康威视最终轮 =====
   { date: '2026-05-27', action: 'buy' as const, code: '002415', name: '海康威视', quantity: 100, price: 30.00, amount: 3000.00 },
   { date: '2026-05-29', action: 'sell' as const, code: '002415', name: '海康威视', quantity: 100, price: 35.00, amount: 3500.00 },
-  // 现金: 7480 - 3000 + 3500 = 7980
+  // 现金: 7485 - 3000 + 3500 = 7985
 ];
 
 // 计算交易计划的总收益
@@ -224,7 +211,7 @@ export function calculateTradeDetails(): TradeDetail[] {
   let runningCash = 5000;
   let currentRound = 0;
   let lastAction = 'sell';
-  let lastBuy: { code: string; price: number; quantity: number } | null = null;
+  const buyMap: Map<string, { price: number; quantity: number }> = new Map();
   
   optimalTradePlan.forEach((trade) => {
     if (trade.action === 'buy' && lastAction === 'sell') {
@@ -234,12 +221,13 @@ export function calculateTradeDetails(): TradeDetail[] {
     
     if (trade.action === 'buy') {
       runningCash -= trade.amount;
-      lastBuy = { code: trade.code, price: trade.price, quantity: trade.quantity };
+      buyMap.set(trade.code, { price: trade.price, quantity: trade.quantity });
       details.push({ round: currentRound, ...trade, profit: null, runningCash });
     } else {
       runningCash += trade.amount;
-      const profit = lastBuy && lastBuy.code === trade.code 
-        ? (trade.price - lastBuy.price) * trade.quantity 
+      const buyInfo = buyMap.get(trade.code);
+      const profit = buyInfo 
+        ? (trade.price - buyInfo.price) * trade.quantity 
         : 0;
       details.push({ round: currentRound, ...trade, profit, runningCash });
     }
