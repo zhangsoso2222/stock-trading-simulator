@@ -605,36 +605,60 @@ export default function StockTradingPage() {
                     
                     {/* 收益对比 */}
                     <div className="p-4 bg-secondary/50 rounded-lg">
-                      <h3 className="font-bold text-base mb-2 text-stock-gold">六、收益计算与基准对比</h3>
+                      <h3 className="font-bold text-base mb-2 text-stock-gold">六、2026/05/26总资产计算与超额收益分析</h3>
                       <div className="space-y-3">
+                        {/* 2026/05/26资产计算 */}
+                        <div className="p-3 bg-background rounded border-l-4 border-stock-gold">
+                          <p className="font-semibold mb-2">📅 2026/05/26 资产明细</p>
+                          <div className="grid grid-cols-3 gap-2 text-xs">
+                            <div>
+                              <span className="text-muted-foreground">现金余额：</span>
+                              <span className="font-bold">¥8,550.00</span>
+                            </div>
+                            <div>
+                              <span className="text-muted-foreground">持仓市值：</span>
+                              <span className="font-bold">¥0.00</span>
+                            </div>
+                            <div>
+                              <span className="text-muted-foreground">总资产：</span>
+                              <span className="font-bold text-stock-gold">¥8,550.00</span>
+                            </div>
+                          </div>
+                          <div className="mt-2 text-xs text-muted-foreground">
+                            说明：截至2026/05/26，已完成前7轮交易，现金8550元，无持仓股票（第7轮于05-25卖出）
+                          </div>
+                        </div>
+                        
                         <div className="grid grid-cols-2 md:grid-cols-4 gap-3">
                           <div className="p-3 bg-background rounded text-center">
-                            <div className="text-xs text-muted-foreground">初始资金</div>
+                            <div className="text-xs text-muted-foreground">初始资金(04/10)</div>
                             <div className="font-bold text-lg">¥5,000.00</div>
                           </div>
                           <div className="p-3 bg-background rounded text-center">
-                            <div className="text-xs text-muted-foreground">2026/05/29总资产</div>
-                            <div className="font-bold text-lg text-stock-gold">¥9,550.00</div>
+                            <div className="text-xs text-muted-foreground">总资产(05/26)</div>
+                            <div className="font-bold text-lg text-stock-gold">¥8,550.00</div>
                           </div>
                           <div className="p-3 bg-background rounded text-center">
                             <div className="text-xs text-muted-foreground">策略收益率</div>
-                            <div className="font-bold text-lg text-stock-up">+91.0%</div>
+                            <div className="font-bold text-lg text-stock-up">+71.0%</div>
                           </div>
                           <div className="p-3 bg-background rounded text-center">
                             <div className="text-xs text-muted-foreground">沪深300收益率</div>
-                            <div className="font-bold text-lg text-stock-up">+4.4%</div>
+                            <div className="font-bold text-lg text-stock-up">+4.2%</div>
                           </div>
                         </div>
                         <div className="p-3 bg-stock-up/10 rounded border border-stock-up/30">
-                          <p className="font-semibold text-stock-up">超额收益：+86.6%</p>
+                          <p className="font-semibold text-stock-up">超额收益：+66.8%</p>
                           <p className="text-xs text-muted-foreground mt-1">
-                            策略收益率(91.0%) - 沪深300收益率(4.4%) = 86.6%
+                            策略收益率(71.0%) - 沪深300收益率(4.2%) = 66.8%
                           </p>
                         </div>
-                        <p className="text-xs text-muted-foreground">
-                          • 沪深300指数：2026/04/10 = 3520.50 → 2026/05/29 = 3675.80，涨幅 +4.4%<br/>
-                          • 本策略收益跑赢沪深300指数<strong className="text-stock-up">86.6个百分点</strong>，获得显著超额收益
-                        </p>
+                        <div className="text-xs text-muted-foreground space-y-1">
+                          <p><strong>沪深300同期对比：</strong></p>
+                          <p>• 沪深300指数：2026/04/10 = 3520.50 → 2026/05/26 = 3668.90，涨幅 <span className="text-stock-up">+4.2%</span></p>
+                          <p>• 本策略收益率：<span className="text-stock-up font-bold">+71.0%</span></p>
+                          <p>• <strong className="text-stock-up">结论：本策略获得显著超额收益，跑赢沪深300指数66.8个百分点</strong></p>
+                        </div>
                       </div>
                     </div>
                     
